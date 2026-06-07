@@ -1,0 +1,94 @@
+[project]
+name = "mikrotik-backup"
+version = "1.0.0"
+description = "Программа для выполнения резервной копии конфигурации mikrotik"
+authors = [
+    { name = "naem", email = "naem@spb.sx" }
+]
+readme = "README.md"
+requires-python = ">=3.12,<4"
+dependencies = [
+    "paramiko (>=5.0.0,<6.0.0)",
+    "gitpython (>=3.1.50,<4.0.0)",
+    "pyyaml (>=6.0.3,<7.0.0)",
+    "niquests (>=3.18.8,<4.0.0)"
+]
+
+[dependency-groups]
+docs = [
+    "pydoc-markdown (>=4.8.2,<5.0.0)"
+]
+
+[tool.poetry.group.docs]
+optional = true
+
+[tool.poetry]
+packages = [{include = "mikrotik_backup", from = "src"}]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 150
+cache-dir = "/tmp/ruff_cache"
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+skip-magic-trailing-comma = false
+docstring-code-format = true
+
+[tool.ruff.lint]
+select = [  # Какие правила проверять:
+    "B",    # flake8-bugbear - распространенные ошибки
+    "C",    # flake8-comprehensions
+    "D",    # pydocstyle - проверка докстрингов
+    "E",    # pycodestyle errors - ошибки PEP8
+    "F",    # pyflakes - неиспользуемые импорты/переменные
+    "I",    # isort - сортировка импортов
+    "S",    # bandit - проверки безопасности
+    "W",    # pycodestyle warnings - предупреждения PEP8
+    "C4",   # flake8-comprehensions - упрощение генераторов списков/словарей
+    "PL",   # pylint - отбранные правила pylint
+    "UP",   # pyupgrade - апгрейд синтаксиса до новой версии Python
+    "ARG",  # flake8-unused-arguments
+    "PTH",  # flake8-use-pathlib
+    "SIM",  # flake8-simplify - упрощение кода
+    "PERF", # perflint - оптимизация производительности
+]
+
+[tool.ruff.lint.isort]
+split-on-trailing-comma = false
+
+[tool.ruff.lint.pydocstyle]
+convention = "pep257"
+
+[tool.ruff.lint.per-file-ignores]
+"**/__init__.py" = ["D104"]
+
+[tool.mypy]
+python_version = 3.12
+python_executable = "./.venv/bin/python"
+mypy_path = ["src", "."]
+no_incremental = true
+cache_dir = "/dev/null"
+warn_return_any = true
+warn_unused_configs = true
+ignore_missing_imports = true
+disallow_untyped_defs = true
+strict = true
+
+[[tool.pydoc-markdown.loaders]]
+type = "python"
+search_path = ["src"]
+
+[tool.pydoc-markdown.renderer]
+type = "markdown"
+filename = "docs/README.tmp.md"
+render_module_header = false
+
+[tool.poetry.scripts]
+backup = "mikrotik_backup.main:main"
+gen-docs = "docs.gen_docs:main"
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"

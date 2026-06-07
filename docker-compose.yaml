@@ -1,0 +1,22 @@
+---
+services:
+  mbackup:
+    image: mbackup:latest
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.ca
+    hostname: mbackup
+    container_name: mbackup
+    restart: always
+    volumes:
+      - ./docker/crontabs/root:/etc/crontabs/root:ro
+      - ./config.yaml:/app/config.yaml:ro
+      - ./.key/id_rsa:/app/.key/id_rsa:ro
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 512M
+        reservations:
+          cpus: '0.25'
+          memory: 256M

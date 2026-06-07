@@ -1,0 +1,10 @@
+.git
+docker
+docs
+tests
+.dockerignore
+.env.example
+.gitignore
+LICENSE
+config.example.yaml
+docker-compose.yaml

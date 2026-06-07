@@ -1,0 +1,57 @@
+---
+git:
+  url: "https://host/repo.git"
+  branch: "main"
+  username: "username"
+  password: "password"
+  path: "backup"
+  commit_message: "[mikrotik_backup] - update config from"
+
+parallel:
+  max_workers: 5
+  timeout_per_host: 30
+
+telegram:
+  enabled: true
+  bot_token: "1234567890:ABCdefGHIJKLMNOPQRSTUVWXYZ"  # Токен вашего бота от @BotFather
+  chat_id: "-34534534534"      # ID чата или пользователя для отправки уведомлений
+  notify_on_success: true      # Уведомлять всегда (даже если нет ошибок и изменений)
+  notify_on_changes: true      # Уведомлять об изменениях
+  notify_on_failure: true      # Уведомлять об ошибках
+  parse_mode: "html"           # "html" или "markdown"
+  # additional_chat_ids:         # Опционально: дополнительные получатели
+  #   - "567563345"
+  #   - "555555555"
+
+email:
+  enabled: true
+  smtp_host: smtp.mail.com
+  smtp_port: 465
+  username: "mail"
+  password: "password"
+  from_email: "backup@mail.com"
+  to_emails:
+    - "admin@example.com"
+    - "it@example.com"
+  use_ssl: true
+  use_tls: false
+  notify_on_success: true
+  notify_on_changes: true
+  notify_on_failure: true
+
+defaults:
+  username: "username"
+  port: 22
+  key_file: ".key/id_rsa"
+  timeout: 20
+
+hosts:
+  - hostname: "mikrotik.host"
+    sensitive: true
+    key_file: "~/.ssh/id_rsa"
+  - hostname: "mikrotik2.host"
+    sensitive: false
+  - hostname: "192.168.0.1"
+    sensitive: true
+    username: admin
+    port: 2222
